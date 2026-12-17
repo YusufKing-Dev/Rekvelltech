@@ -59,7 +59,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:6
 
 [id]{scroll-margin-top:92px}
 .scrim{position:fixed;inset:73px 0 0;background:rgba(8,15,43,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:48}.scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:73px;right:0;bottom:0;width:min(88vw,400px);background:#fff;z-index:49;transform:translateX(100%);visibility:hidden;transition:transform .35s ease,visibility .35s;overflow-y:auto;box-shadow:-12px 0 40px rgba(8,15,43,.2);padding:6px 20px 28px}.drawer.open{transform:none;visibility:visible}
+.drawer{position:fixed;top:73px;right:0;bottom:0;width:min(88vw,400px);background:#fff;z-index:49;clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .35s ease,visibility .35s;overflow-y:auto;border-left:1px solid var(--line);padding:6px 20px 28px}.drawer.open{clip-path:inset(0);visibility:visible}
 .drawer a,.gh{display:flex;gap:12px;align-items:center;color:var(--fg);text-decoration:none;font:600 1.08rem "Source Sans 3",sans-serif;padding:15px 2px;border-bottom:1px solid var(--line)}
 .drawer a svg,.gh svg{color:var(--acc);flex:none}.drawer a.active{color:var(--acc)}
 .gh{width:100%;background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;justify-content:space-between;color:var(--acc)}.gh span{display:flex;gap:12px;align-items:center}
@@ -78,3 +78,5 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:6
 .thumbs{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 4px;margin-top:10px}.th{flex:none;display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 14px 6px 6px;cursor:pointer;font:600 15px "Source Sans 3",sans-serif;color:var(--fg)}
 .th.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.th img,.ini{width:44px;height:44px;border-radius:4px;object-fit:cover;object-position:top}.ini{display:grid;place-items:center;background:var(--grad);color:#fff;font:700 1.1rem Orbitron,sans-serif}
 @media(max-width:860px){.arrow.l{left:4px}.arrow.r{right:4px}}
+
+html,body{overflow-x:clip;max-width:100%}
