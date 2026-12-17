@@ -22,8 +22,8 @@ export default function Header() {
   // Single tap goes Home; double tap (or double click) opens the admin.
   const logo = () => {
     const now = Date.now()
-    if (now - last.current < 400) { clearTimeout(timer.current); last.current = 0; nav('/admin') }
-    else { last.current = now; timer.current = setTimeout(() => nav('/'), 400) }
+    if (now - last.current < 650) { clearTimeout(timer.current); last.current = 0; nav('/admin') }
+    else { last.current = now; timer.current = setTimeout(() => { last.current = 0; nav('/') }, 650) }
   }
   const G = ({ id, label, Icon, items, base, icons, fmt }) => (
     <div className="grp">
