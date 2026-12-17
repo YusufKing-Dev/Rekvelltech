@@ -37,7 +37,11 @@ export default function Admin() {
   const upS = (k, val) => setC({ ...c, s: { ...c.s, [k]: val } })
   const upP = (i, k, val) => setC({ ...c, projects: c.projects.map((p, j) => (j === i ? { ...p, [k]: val } : p)) })
   const upM = (i, k, val) => setC({ ...c, team: c.team.map((m, j) => (j === i ? { ...m, [k]: val } : m)) })
-  const save = async () => { const { error } = await supabase.from('site_content').upsert({ id: 1, data: c }); setMsg(error ? 'Could not save. Try again.' : 'Saved.') }
+  const save = async () => {
+  const { error } = await supabase.from('site_content').upsert({ id: 1, data: c })
+  if (error) console.error('Save error:', error)
+  setMsg(error ? `Could not save: ${error.message}` : 'Saved.')
+  }
   return (<><PageHero title="Site admin"><p>Edit any part of the site, then select Save changes.</p><button className="btn ghost sm" onClick={() => supabase.auth.signOut()}>Sign out</button></PageHero>
     <section className="sec"><div className="wrap adm">
       <div className="chips">{[['t', 'Text'], ['m', 'Team'], ['p', 'Projects'], ['s', 'Links and contact'], ['q', 'Enquiries']].map(([k, n]) => <button key={k} className={`chip ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{n}</button>)}</div>
