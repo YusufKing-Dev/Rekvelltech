@@ -3,10 +3,9 @@
 // (WhatsApp, X, LinkedIn) read these without running JavaScript. The app itself is unchanged.
 import fs from 'fs'
 import path from 'path'
-import { defaults, slugOf } from '../src/content.js'
-let env = {}
-try { fs.readFileSync('.env', 'utf8').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/); if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '') }) } catch {}
-const site = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || '').replace(/\/$/, '')
+import { slugOf, postSlug } from '../src/content.js'
+import { site, loadContent } from './content-source.mjs'
+const { projects, posts } = await loadContent()
 const dist = 'dist'
 const src = path.join(dist, 'index.html')
 if (!fs.existsSync(src)) { console.warn('prerender: dist/index.html not found, skipping'); process.exit(0) }
@@ -21,10 +20,12 @@ const pages = {
   '/work': ['Our Work', 'Selected web projects developed before Rekvell Technologies was established.'],
   '/contact': ['Contact', 'Request a quote or talk to Rekvell Technologies about your project.'],
   '/faq': ['FAQ', 'Answers to common questions about Rekvell Technologies’ services and process.'],
+  '/blog': ['Blog', 'Practical advice on websites, search visibility and digital advertising for businesses in Nigeria, from Rekvell Technologies.'],
   '/privacy': ['Privacy Policy', 'How Rekvell Technologies collects, uses and protects personal information.'],
   '/terms': ['Terms of Service', 'The terms that apply to using the Rekvell Technologies website and engaging our services.'],
 }
-for (const p of defaults.projects.filter((x) => x.show)) pages['/work/' + slugOf(p)] = [`${p.name} case study`, p.desc || `A project by Rekvell Technologies: ${p.name}.`]
+for (const p of projects.filter((x) => x.show)) pages['/work/' + slugOf(p)] = [`${p.name} case study`, p.desc || `A project by Rekvell Technologies: ${p.name}.`]
+for (const a of posts.filter((x) => x.show && x.title)) pages['/blog/' + postSlug(a)] = [a.title, a.summary || `An article by Rekvell Technologies: ${a.title}.`]
 const base = site || ''
 let n = 0
 for (const [route, [t, d]] of Object.entries(pages)) {

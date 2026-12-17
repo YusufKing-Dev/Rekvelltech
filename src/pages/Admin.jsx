@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useContent } from '../ContentContext'
 import { supabase } from '../supabase'
+import { postSlug } from '../content'
 import usePage from '../usePage'
 import PageHero from '../components/PageHero'
 const FK = { email: 'Email', wa: 'WhatsApp number (digits with country code)', tg: 'Telegram link', x: 'X link', tt: 'TikTok link', li: 'LinkedIn link (leave empty to hide)' }
@@ -55,11 +56,12 @@ export default function Admin() {
       <label>Email<input type="email" value={cred.email} onChange={(e) => setCred({ ...cred, email: e.target.value })} autoComplete="username" /></label>
       <label>Password<input type="password" value={cred.password} onChange={(e) => setCred({ ...cred, password: e.target.value })} autoComplete="current-password" /></label>
       <button className="btn" type="submit">Sign in</button><p className="err" role="alert">{msg}</p></form></div></section></>)
-  const team = c.team || [], projects = c.projects || [], tests = c.testimonials || []
+  const team = c.team || [], projects = c.projects || [], tests = c.testimonials || [], posts = c.posts || []
   const upT = (k, val) => setC({ ...c, t: { ...c.t, [k]: val } })
   const upS = (k, val) => setC({ ...c, s: { ...c.s, [k]: val } })
   const upP = (i, k, val) => setC({ ...c, projects: projects.map((p, j) => (j === i ? { ...p, [k]: val } : p)) })
   const upM = (i, k, val) => setC({ ...c, team: team.map((m, j) => (j === i ? { ...m, [k]: val } : m)) })
+  const upB = (i, k, val) => setC({ ...c, posts: posts.map((p, j) => (j === i ? { ...p, [k]: val } : p)) })
   const upQ = (i, k, val) => setC({ ...c, testimonials: tests.map((q, j) => (j === i ? { ...q, [k]: val } : q)) })
   const pick = async (e, folder, max, q, square, apply) => {
     const f = e.target.files[0]; if (!f) return
@@ -94,7 +96,7 @@ export default function Admin() {
   }
   return (<><PageHero title="Site admin"><p>Edit any part of the site, then select Save changes.</p><button className="btn ghost sm" onClick={() => supabase.auth.signOut()}>Sign out</button></PageHero>
     <section className="sec"><div className="wrap adm">
-      <div className="chips">{[['t', 'Text'], ['m', 'Team'], ['p', 'Projects'], ['r', 'Testimonials'], ['s', 'Links and contact'], ['q', 'Enquiries']].map(([k, n]) => <button key={k} className={`chip ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{n}</button>)}</div>
+      <div className="chips">{[['t', 'Text'], ['m', 'Team'], ['p', 'Projects'], ['b', 'Articles'], ['r', 'Testimonials'], ['s', 'Links and contact'], ['q', 'Enquiries']].map(([k, n]) => <button key={k} className={`chip ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{n}</button>)}</div>
       {tab === 't' && <>{Object.keys(c.t).map((k) => <label key={k}>{k}<textarea rows={Math.min(8, Math.ceil((c.t[k] || '').length / 70) + 1)} value={c.t[k] || ''} onChange={(e) => upT(k, e.target.value)} /></label>)}<p>Lists use one item per line. Separate fields with | and sub-items with ;</p></>}
       {tab === 'm' && <>{team.map((m, i) => <div className="rowp" key={i}>
         {[['name', 'Name'], ['role', 'Role'], ['bio', 'Short bio'], ['link', 'Personal website link (leave empty to hide)'], ['linkLabel', 'Link text, e.g. YusufTech']].map(([k, l]) => <label key={k}>{l}<input value={m[k] || ''} onChange={(e) => upM(i, k, e.target.value)} /></label>)}
@@ -109,6 +111,17 @@ export default function Admin() {
         <button className="btn ghost sm" onClick={() => setC({ ...c, projects: projects.filter((_, j) => j !== i) })}>Remove project</button></div>)}
         <button className="btn ghost" onClick={() => setC({ ...c, projects: [...projects, { name: 'New project', cat: 'Business Websites', url: '', desc: '', attr: '', client: '', problem: '', solution: '', tech: '', results: '', show: false }] })}>Add project</button>
         <p><button className="btn ghost sm" onClick={migrate} disabled={busy}>Move old inline images to Storage</button></p></>}
+      {tab === 'b' && <>{posts.map((p, i) => <div className="rowp" key={i}>
+        <label>Title<input value={p.title || ''} onChange={(e) => upB(i, 'title', e.target.value)} /></label>
+        <label>Web address ending (leave empty to create it from the title)<input value={p.slug || ''} onChange={(e) => upB(i, 'slug', e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-'))} placeholder={postSlug(p)} /></label>
+        <label>Date<input type="date" value={p.date || ''} onChange={(e) => upB(i, 'date', e.target.value)} /></label>
+        <label>Summary (shown in the list and on Google, about 150 characters)<textarea rows={2} value={p.summary || ''} onChange={(e) => upB(i, 'summary', e.target.value)} /></label>
+        <label>Article text<textarea rows={14} value={p.body || ''} onChange={(e) => upB(i, 'body', e.target.value)} /></label>
+        <label>Cover image (optional)<input type="file" accept="image/*" disabled={busy} onChange={(e) => pick(e, 'blog', 1200, 0.8, false, (u) => upB(i, 'img', u))} />{p.img && <img src={p.img} alt="" style={{ maxWidth: 200 }} />}</label>
+        <label className="chk"><input type="checkbox" checked={!!p.show} onChange={(e) => upB(i, 'show', e.target.checked)} /> Published</label>
+        <button className="btn ghost sm" onClick={() => setC({ ...c, posts: posts.filter((_, j) => j !== i) })}>Remove article</button></div>)}
+        <button className="btn ghost" onClick={() => setC({ ...c, posts: [{ title: 'New article', slug: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '', img: '', show: false }, ...posts] })}>Add article</button>
+        <p>Writing tips: leave a blank line between paragraphs, start a heading with ## and start list items with - . Tick Published when it is ready. New articles reach the sitemap the next time the site is deployed.</p></>}
       {tab === 'r' && <>{tests.map((q, i) => <div className="rowp" key={i}>
         {[['name', 'Client name'], ['role', 'Role'], ['biz', 'Business or organisation']].map(([k, l]) => <label key={k}>{l}<input value={q[k] || ''} onChange={(e) => upQ(i, k, e.target.value)} /></label>)}
         <label>Quote (real feedback only)<textarea rows={4} value={q.quote || ''} onChange={(e) => upQ(i, 'quote', e.target.value)} /></label>

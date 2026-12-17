@@ -2,7 +2,7 @@
    MIT License, Copyright (c) Mohsinech (MOHSSINE CHEDGANE) */
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
-import { FaHouse, FaCircleInfo, FaGears, FaBoxOpen, FaBriefcase, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
+import { FaHouse, FaCircleInfo, FaGears, FaBoxOpen, FaBriefcase, FaNewspaper, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
 import { useContent } from '../ContentContext'
 import { rows, sid, short } from '../content'
 import { SERVICE_ICONS, PRODUCT_ICONS } from '../icons'
@@ -51,6 +51,7 @@ export default function Header() {
         {G({ id: 's', label: 'Our Services', Icon: FaGears, items: rows(c.t.services_list), base: '/services', icons: SERVICE_ICONS, fmt: short })}
         {G({ id: 'p', label: 'Our Products', Icon: FaBoxOpen, items: rows(c.t.products_list), base: '/products', icons: PRODUCT_ICONS, fmt: (t) => t })}
         <NavLink to="/work"><FaBriefcase aria-hidden="true" /> Our Work</NavLink>
+        <NavLink to="/blog"><FaNewspaper aria-hidden="true" /> Blog</NavLink>
         <NavLink to="/contact"><FaEnvelope aria-hidden="true" /> Contact</NavLink>
         <div className="dq"><Link to="/contact" className="btn">Get a Quote</Link></div>
       </nav>

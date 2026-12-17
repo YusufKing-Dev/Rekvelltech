@@ -8,6 +8,56 @@ export const defaults = {
     { name: 'POSAA XRP', cat: 'Web3', url: 'www.posaaxrpl.com', desc: 'A web project at posaaxrpl.com.', attr: 'Developed before Rekvell Technologies was established.', show: true },
   ],
   testimonials: [],
+  posts: [
+    { title: 'Do you need a website if you already have WhatsApp and Instagram?', slug: '', date: '2026-12-17', show: true, img: '',
+      summary: 'WhatsApp and Instagram are great for talking to customers, but they are not a replacement for a website. Here is what a website adds.',
+      body: `Many small businesses start on WhatsApp and Instagram, and for good reason. They are free, fast and where your customers already spend their time. So why build a website too?
+
+## People check before they trust
+When someone hears about your business, they often search for it. If nothing professional appears, some will assume you are too small or too new to be reliable. A website gives them a place to confirm who you are, what you offer and how to reach you.
+
+## You own it
+Your Instagram page and WhatsApp number sit on platforms you do not control. Accounts can be restricted, algorithms change and followers do not always see your posts. A website is an address that belongs to you, and it works for you at any hour.
+
+## Google can find it
+Customers searching for what you sell do not search inside your Instagram profile. A website with clear pages for each service can appear when they search for those services in your town.
+
+## It makes enquiries easier
+A good website answers common questions before anyone has to ask, then gives a simple way to contact you, including a button that opens WhatsApp. You still talk to customers where they are comfortable, but they arrive better informed.
+
+## What to do next
+- Keep using WhatsApp and Instagram to build relationships.
+- Add a simple website with your services, a few examples of your work and clear contact details.
+- Link all three together so customers can move between them easily.
+
+If you are not sure where to begin, tell us about your business and we will suggest a sensible starting point.` },
+    { title: 'Why your business is not showing on Google, and what to do about it', slug: '', date: '2026-12-17', show: true, img: '',
+      summary: 'If customers search for what you sell and your business does not appear, these are the most common reasons and the first fixes to try.',
+      body: `You search for your own service in your own town, and your business is nowhere to be seen. This is common, and it is usually fixable. These are the most frequent causes.
+
+## You do not have a website
+Google can show social media pages, but a website gives it far more to understand. Pages that clearly describe each service and the place you work in give search engines something to match with what people type.
+
+## Your business is not on Google Business Profile
+For local searches such as "salon near me", Google often shows a map with nearby businesses first. A free Google Business Profile with your correct name, address, phone number, opening hours and photos is one of the most useful things a local business can do.
+
+## Your pages do not say what you do
+A page titled "Home" with a logo and a slogan tells Google very little. Each page should say, in plain words, what you offer and where. For example: "Wedding photography in Ilorin" is clearer than "Capturing moments".
+
+## Your website is slow or hard to use on a phone
+Most people search on their phones. If your site is slow, hard to read or difficult to tap, visitors leave and search engines notice.
+
+## Nobody else mentions you
+Search engines treat links from other reputable sites as a sign of trust. Listings in local directories, mentions from partners and reviews from happy customers all help.
+
+## Where to start
+- Claim and complete your Google Business Profile.
+- Make sure every service has its own clear page.
+- Check that your site loads quickly and looks right on a phone.
+- Ask satisfied customers for honest reviews.
+
+Search visibility takes time to build, and nobody can honestly promise a particular ranking. But these steps are the foundation, and they cost far less than most people expect.` },
+  ],
   team: [
     { name: 'Yusuf Abdulqudus', role: 'Founder & Managing Director', bio: 'Brings experience in full-stack web development and digital solutions.', photo: '/founder.jpg', link: '', linkLabel: 'YusufTech', show: true },
   ],
@@ -19,6 +69,7 @@ export const defaults = {
     problems_h: 'Problems we help businesses solve.',
     problems_p: 'Most businesses come to us with one of these. Every project starts by understanding which one it is.',
     problems_list: 'No website, or one that looks outdated|Customers judge a business in seconds. We build a clear, professional website that earns trust and makes it easy to enquire.|/services#web-development\nCustomers cannot find you on Google|When competitors appear above you, you lose enquiries every day. We improve your search visibility and local presence.|/services#seo\nAdvertising that does not bring enquiries|Spending on ads without a clear plan wastes budget. We plan, target and optimise campaigns around real enquiries.|/services#paid-advertising\nManual processes slowing the business down|Paper records and scattered spreadsheets cost time. We build systems that bring your operations online.|/products',
+    blog_p: 'Practical advice on websites, search visibility and digital advertising for businesses in Nigeria.',
     testimonials_h: 'What clients say.',
     testimonials_p: 'Feedback from businesses and organisations we have worked with.',
     services_h: 'What we do',
@@ -54,3 +105,6 @@ export const waLink = (n, m) => `https://wa.me/${n}${m ? '?text=' + encodeURICom
 export const sid = (t = '') => (/\bSEO\b/.test(t) ? 'seo' : t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
 export const short = (t = '') => (/\bSEO\b/.test(t) ? 'SEO' : t)
 export const slugOf = (p = {}) => p.slug || sid(p.name || '')
+export const postSlug = (p = {}) => p.slug || sid(p.title || '')
+export const readMins = (p = {}) => Math.max(1, Math.round(((p.body || '').split(/\s+/).filter(Boolean).length) / 200))
+export const fmtDate = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }

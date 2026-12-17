@@ -15,6 +15,8 @@ import Faq from './pages/Faq'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
 import CaseStudy from './pages/CaseStudy'
+import Blog from './pages/Blog'
+import Post from './pages/Post'
 import { Privacy, Terms } from './pages/Legal'
 import WhatsAppFab from './components/WhatsAppFab'
 class Boundary extends Component {
@@ -43,6 +45,7 @@ export default function App() {
             <Route path="/" element={<Home />} /><Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} /><Route path="/products" element={<Products />} /><Route path="/solutions" element={<Solutions />} />
             <Route path="/work" element={<Work />} /><Route path="/work/:slug" element={<CaseStudy />} />
+            <Route path="/blog" element={<Blog />} /><Route path="/blog/:slug" element={<Post />} />
             <Route path="/privacy" element={<Privacy />} /><Route path="/terms" element={<Terms />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<Faq />} /><Route path="/admin" element={<Admin />} />
