@@ -7,14 +7,20 @@ export const defaults = {
     { name: 'NGOAT', cat: 'Web3', url: 'www.ngoat.xyz', desc: 'A web project at ngoat.xyz.', attr: 'Developed before Rekvell Technologies was established.', show: true },
     { name: 'POSAA XRP', cat: 'Web3', url: 'www.posaaxrpl.com', desc: 'A web project at posaaxrpl.com.', attr: 'Developed before Rekvell Technologies was established.', show: true },
   ],
+  testimonials: [],
   team: [
-    { name: 'Yusuf Abdulqudus', role: 'Founder & Managing Director', bio: 'Brings experience in full-stack web development and digital solutions.', photo: '/founder.jpg', show: true },
+    { name: 'Yusuf Abdulqudus', role: 'Founder & Managing Director', bio: 'Brings experience in full-stack web development and digital solutions.', photo: '/founder.jpg', link: '', linkLabel: 'YusufTech', show: true },
   ],
   t: {
     hero_h: 'Technology That Moves Your Business Forward.',
     hero_p: 'We help businesses establish their digital presence, improve online visibility and unlock new growth opportunities through modern technology and strategic digital solutions.',
     intro_h: 'Building Digital Solutions That Make a Difference.',
     intro_p: 'At Rekvell Technologies, we believe technology should do more than make businesses look good online. It should solve real problems, improve customer experiences and create opportunities for growth.\nWe work with businesses and organisations to develop practical digital solutions that help them compete and grow in an increasingly digital world.',
+    problems_h: 'Problems we help businesses solve.',
+    problems_p: 'Most businesses come to us with one of these. Every project starts by understanding which one it is.',
+    problems_list: 'No website, or one that looks outdated|Customers judge a business in seconds. We build a clear, professional website that earns trust and makes it easy to enquire.|/services#web-development\nCustomers cannot find you on Google|When competitors appear above you, you lose enquiries every day. We improve your search visibility and local presence.|/services#seo\nAdvertising that does not bring enquiries|Spending on ads without a clear plan wastes budget. We plan, target and optimise campaigns around real enquiries.|/services#paid-advertising\nManual processes slowing the business down|Paper records and scattered spreadsheets cost time. We build systems that bring your operations online.|/products',
+    testimonials_h: 'What clients say.',
+    testimonials_p: 'Feedback from businesses and organisations we have worked with.',
     services_h: 'What we do',
     services_list: 'Web Development|We design and develop modern, responsive websites and web applications that help businesses establish their online presence, serve customers and streamline operations.|Business Websites;E-commerce Websites;Landing Pages;Portfolio Websites;Custom Web Applications;Website Redesign|No website yet, or one that looks outdated; no way for customers to enquire or buy online.|Startups, small businesses, schools and organisations.\nSearch Engine Optimization (SEO)|We help businesses improve their search engine visibility, reach relevant audiences and attract potential customers through strategic website optimization.|Technical SEO;On-page SEO;Local SEO;Website Optimization;Search Visibility Improvements|Customers cannot find you on Google, or competitors appear above you.|Businesses that want to be found online and in their local area.\nPaid Advertising|We help businesses reach the right audience through targeted digital advertising campaigns designed to generate awareness, enquiries and business opportunities.|Google Ads;Social Media Advertising;Campaign Strategy;Audience Targeting;Campaign Optimization|Not enough awareness or enquiries, or ad spend without a clear strategy.|Businesses ready to reach new audiences.',
     why_h: 'Why Businesses Choose Rekvell.',
@@ -47,3 +53,4 @@ export const href = (u = '') => 'https://' + String(u).replace(/^https?:\/\//, '
 export const waLink = (n, m) => `https://wa.me/${n}${m ? '?text=' + encodeURIComponent(m) : ''}`
 export const sid = (t = '') => (/\bSEO\b/.test(t) ? 'seo' : t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''))
 export const short = (t = '') => (/\bSEO\b/.test(t) ? 'SEO' : t)
+export const slugOf = (p = {}) => p.slug || sid(p.name || '')

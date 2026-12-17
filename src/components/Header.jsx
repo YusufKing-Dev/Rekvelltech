@@ -38,7 +38,7 @@ export default function Header() {
   return (
     <header className="hdr">
       <div className="wrap bar">
-        <button className="logo" onClick={logo} aria-label="Rekvell Technologies home"><img src="/logo.png" alt="Rekvell Technologies" /></button>
+        <button className="logo" onClick={logo} aria-label="Rekvell Technologies home"><img src="/logo.png" alt="Rekvell Technologies" width="190" height="38" /></button>
         <Link to="/contact" className="btn sm quote">Get a Quote</Link>
         <button className={`rk-toggle ${open ? 'open' : ''}`} aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span /><span /><span />

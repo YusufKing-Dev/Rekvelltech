@@ -14,6 +14,9 @@ import Contact from './pages/Contact'
 import Faq from './pages/Faq'
 import Admin from './pages/Admin'
 import NotFound from './pages/NotFound'
+import CaseStudy from './pages/CaseStudy'
+import { Privacy, Terms } from './pages/Legal'
+import WhatsAppFab from './components/WhatsAppFab'
 class Boundary extends Component {
   state = { err: null }
   static getDerivedStateFromError(err) { return { err } }
@@ -39,13 +42,16 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} /><Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} /><Route path="/products" element={<Products />} /><Route path="/solutions" element={<Solutions />} />
-            <Route path="/work" element={<Work />} /><Route path="/contact" element={<Contact />} />
+            <Route path="/work" element={<Work />} /><Route path="/work/:slug" element={<CaseStudy />} />
+            <Route path="/privacy" element={<Privacy />} /><Route path="/terms" element={<Terms />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/faq" element={<Faq />} /><Route path="/admin" element={<Admin />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Boundary>
       </main>
       <Footer />
+      <WhatsAppFab />
     </>
   )
 }

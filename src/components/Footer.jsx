@@ -13,7 +13,7 @@ export default function Footer() {
         <div><h3>Services</h3><ul>{rows(c.t.services_list).map((r) => <li key={r[0]}><Link to={`/services#${sid(r[0])}`}>{short(r[0])}</Link></li>)}</ul></div>
         <div><h3>Contact</h3><ul><li><FaEnvelope aria-hidden="true" /> <a href={`mailto:${c.s.email}`}>{c.s.email}</a></li><li><FaLocationDot aria-hidden="true" /> Ilorin, Kwara State, Nigeria</li></ul></div>
       </div>
-      <p className="cp">© {new Date().getFullYear()} Rekvell Technologies. All rights reserved.</p>
+      <p className="cp">© {new Date().getFullYear()} Rekvell Technologies. All rights reserved. <Link to="/privacy">Privacy Policy</Link> · <Link to="/terms">Terms of Service</Link></p>
     </div></footer>
   )
 }

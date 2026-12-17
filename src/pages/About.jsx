@@ -22,7 +22,7 @@ export default function About() {
       {team.map((m, i) => (
         <Reveal key={m.name + i} className="card member" delay={(i % 3) * 80}>
           {m.photo ? <img src={m.photo} alt={`${m.name}, ${m.role}`} loading="lazy" /> : <div className="avatar" aria-hidden="true">{m.name.slice(0, 1)}</div>}
-          <h3>{m.name}</h3><span className="role">{m.role}</span>{m.bio && <p>{m.bio}</p>}
+          <h3>{m.name}</h3><span className="role">{m.role}</span>{m.bio && <p>{m.bio}</p>}{m.link && <p><a href={/^https?:/.test(m.link) ? m.link : 'https://' + m.link} target="_blank" rel="noopener noreferrer">{m.linkLabel || 'Personal website'}</a></p>}
         </Reveal>))}
     </div></div></section>}
     <Cta />
