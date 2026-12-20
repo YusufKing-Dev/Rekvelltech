@@ -69,7 +69,7 @@ details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:6
 .gb a{padding-left:22px;font-weight:400;font-size:1.02rem}
 .dq{padding-top:20px}.dq .btn{width:100%;justify-content:center;color:#fff}
 .tiles{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.tile{display:block;text-decoration:none;color:var(--fg);transition:transform .2s,box-shadow .2s;height:100%}.tile:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,91,234,.18)}.tile h3{margin:0}
-.team{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.member{text-align:center}.member img,.avatar{width:100%;max-width:240px;aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 16px;display:block;box-shadow:0 12px 30px rgba(8,15,43,.2)}
+.team{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.member{text-align:center}.member img,.avatar{width:240px;height:240px;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;border-radius:50%;margin:0 auto 16px;display:block;flex:none;box-shadow:0 12px 30px rgba(8,15,43,.2)}
 .avatar{display:grid;place-items:center;background:var(--grad);color:#fff;font:700 3rem Orbitron,sans-serif}.role{color:var(--acc);font-weight:600;display:block;margin-bottom:10px}.member p{margin:0 auto}
 .show{outline-offset:6px}.stage{position:relative}.slide{animation:slideIn .45s ease}@keyframes slideIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 .frame.big iframe{height:clamp(280px,52vw,460px)}.shot{position:relative}.shot img{width:100%;display:block;max-height:460px;object-fit:cover;object-position:top}.shot .btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%)}.shot .btn:hover{transform:translateX(-50%) translateY(-2px)}
