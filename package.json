@@ -7,7 +7,7 @@
     "dev": "vite",
     "prebuild": "node scripts/generate-seo.mjs",
     "seo": "node scripts/generate-seo.mjs",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr",
     "preview": "vite preview",
     "postbuild": "node scripts/prerender.mjs"
   },

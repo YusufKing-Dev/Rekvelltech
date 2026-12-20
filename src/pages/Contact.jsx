@@ -3,8 +3,6 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { FaWhatsapp, FaEnvelope, FaLocationDot, FaPaperPlane } from 'react-icons/fa6'
 import { useContent } from '../ContentContext'
 import { rows, waLink } from '../content'
-import { supabase } from '../supabase'
-import usePage from '../usePage'
 import PageHero from '../components/PageHero'
 import Socials from '../components/Socials'
 const empty = { name: '', email: '', phone: '', biz: '', service: '', msg: '' }
@@ -14,7 +12,6 @@ export default function Contact() {
   const [sp] = useSearchParams()
   const [hp, setHp] = useState(''), t0 = useRef(Date.now())
   useEffect(() => { const s = sp.get('service'); if (s) setV((x) => ({ ...x, service: s })) }, [sp])
-  usePage('Contact', 'Request a quote or talk to Rekvell Technologies about your project.')
   const services = [...rows(c.t.services_list).map((r) => r[0]), ...rows(c.t.products_list).map((r) => r[0]), 'Other']
   const set = (k) => (e) => setV({ ...v, [k]: e.target.value })
   const submit = async (e) => {
@@ -33,6 +30,7 @@ export default function Contact() {
     if (log.length >= 3) { setSt('limit'); return }
     setSt('sending')
     try {
+      const { supabase } = await import('../supabase') // loaded only when someone sends the form
       if (!supabase) throw new Error('not configured')
       const { error } = await supabase.from('enquiries').insert({ ...v, service: v.service || services[0] })
       if (error) throw error
@@ -42,7 +40,7 @@ export default function Contact() {
   }
   const wa = waLink(c.s.wa, `Hello Rekvell Technologies. I'm ${v.name}. Service: ${v.service || services[0]}. ${v.msg} Email: ${v.email}, phone: ${v.phone}`)
   const F = ({ k, label, ...p }) => <label>{label}<input value={v[k]} onChange={set(k)} aria-invalid={!!er[k]} {...p} />{er[k] && <span className="err">{er[k]}</span>}</label>
-  return (<><PageHero title="Talk to Rekvell"><p>Tell us about your project and we’ll get back to you.</p></PageHero>
+  return (<><PageHero title="Contact Rekvell Technologies"><p>Tell us about your website, online store, SEO or advertising project and we’ll get back to you. We are based in Ilorin, Kwara State, and work with clients across Nigeria.</p></PageHero>
     <section className="sec"><div className="wrap g2">
       <form onSubmit={submit} noValidate>
         {F({ k: 'name', label: 'Name', autoComplete: 'name' })}{F({ k: 'email', label: 'Email', type: 'email', autoComplete: 'email' })}
@@ -55,7 +53,7 @@ export default function Contact() {
         <div role="status">{st === 'limit' && <p className="ok">You have sent several enquiries in a short time. Please wait a few minutes, or use WhatsApp.</p>}{st === 'ok' && <p className="ok">Thank you. Your enquiry has been received and we will get back to you.</p>}
           {st === 'fail' && <p className="ok">We couldn’t send your enquiry through the form. <a href={wa} target="_blank" rel="noopener noreferrer">Send it on WhatsApp instead</a>.</p>}</div>
       </form>
-      <div><h3>Other ways to reach us</h3>
+      <div><h2 className="h3">Other ways to reach us</h2>
         <p><a className="btn" href={waLink(c.s.wa, 'Hello Rekvell Technologies, I would like to start a project.')} target="_blank" rel="noopener noreferrer"><FaWhatsapp aria-hidden="true" /> Chat on WhatsApp</a></p>
         <p><FaEnvelope aria-hidden="true" /> <a href={`mailto:${c.s.email}`}>{c.s.email}</a></p><p><FaLocationDot aria-hidden="true" /> Ilorin, Kwara State, Nigeria</p><Socials /></div>
     </div></section></>)

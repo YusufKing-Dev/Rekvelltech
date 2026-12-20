@@ -27,16 +27,16 @@ A good website answers common questions before anyone has to ask, then gives a s
 
 ## What to do next
 - Keep using WhatsApp and Instagram to build relationships.
-- Add a simple website with your services, a few examples of your work and clear contact details.
+- Add a simple [business website](/services/business-website-design) with your services, a few examples of your work and clear contact details.
 - Link all three together so customers can move between them easily.
 
-If you are not sure where to begin, tell us about your business and we will suggest a sensible starting point.` },
+If you are not sure where to begin, [tell us about your business](/contact) and we will suggest a sensible starting point.` },
     { title: 'Why your business is not showing on Google, and what to do about it', slug: '', date: '2026-12-17', show: true, img: '',
       summary: 'If customers search for what you sell and your business does not appear, these are the most common reasons and the first fixes to try.',
       body: `You search for your own service in your own town, and your business is nowhere to be seen. This is common, and it is usually fixable. These are the most frequent causes.
 
 ## You do not have a website
-Google can show social media pages, but a website gives it far more to understand. Pages that clearly describe each service and the place you work in give search engines something to match with what people type.
+Google can show social media pages, but a [website](/services/business-website-design) gives it far more to understand. Pages that clearly describe each service and the place you work in give search engines something to match with what people type.
 
 ## Your business is not on Google Business Profile
 For local searches such as "salon near me", Google often shows a map with nearby businesses first. A free Google Business Profile with your correct name, address, phone number, opening hours and photos is one of the most useful things a local business can do.
@@ -56,14 +56,20 @@ Search engines treat links from other reputable sites as a sign of trust. Listin
 - Check that your site loads quickly and looks right on a phone.
 - Ask satisfied customers for honest reviews.
 
-Search visibility takes time to build, and nobody can honestly promise a particular ranking. But these steps are the foundation, and they cost far less than most people expect.` },
+Search visibility takes time to build, and nobody can honestly promise a particular ranking. But these steps are the foundation, and they cost far less than most people expect. If you would like help with them, see our [SEO services](/services/seo-services).` },
   ],
   team: [
     { name: 'Yusuf Abdulqudus', role: 'Founder & Managing Director', bio: 'Brings experience in full-stack web development and digital solutions.', photo: '/founder.jpg', link: '', linkLabel: 'YusufTech', show: true },
   ],
   t: {
-    hero_h: 'Technology That Moves Your Business Forward.',
-    hero_p: 'We help businesses establish their digital presence, improve online visibility and unlock new growth opportunities through modern technology and strategic digital solutions.',
+    hero_h: 'Website Design & Digital Solutions That Grow Your Business',
+    hero_p: 'Rekvell Technologies is a website design and development company in Ilorin, Nigeria. We build professional business websites, online stores and web applications, then help customers find them through SEO and digital advertising.',
+    about_seo_h: 'A website design and development company in Ilorin, Nigeria',
+    about_seo_p: 'Rekvell Technologies designs and builds business websites, e-commerce stores, landing pages, portfolio websites and custom web applications for businesses and organisations across Nigeria. We also provide search engine optimization (SEO) and paid advertising, so the websites we build can be found by the customers who need them.\nWe are based in Ilorin, Kwara State, and work with clients in Ilorin, across Kwara State and throughout Nigeria. Whether you need a first website, a redesign or a system that brings a manual process online, we start by understanding your business and recommend what actually fits.',
+    serve_h: 'Who we work with',
+    serve_list: 'Startups and new businesses|Launching online with a professional website and a clear way for customers to enquire.\nSmall and growing businesses|Replacing an outdated website, adding an online store or bringing in more enquiries.\nSchools and organisations|Websites and management systems that bring records and communication online.\nFreelancers and professionals|Portfolio websites that show your work and make it easy to be hired.\nWeb3 and online projects|Project websites and web applications for teams building online.',
+    svc_pages_h: 'Website and digital services in Nigeria',
+    svc_pages_p: 'Each service has its own page explaining what is included, who it suits and how we work.',
     intro_h: 'Building Digital Solutions That Make a Difference.',
     intro_p: 'At Rekvell Technologies, we believe technology should do more than make businesses look good online. It should solve real problems, improve customer experiences and create opportunities for growth.\nWe work with businesses and organisations to develop practical digital solutions that help them compete and grow in an increasingly digital world.',
     problems_h: 'Problems we help businesses solve.',
@@ -107,4 +113,16 @@ export const short = (t = '') => (/\bSEO\b/.test(t) ? 'SEO' : t)
 export const slugOf = (p = {}) => p.slug || sid(p.name || '')
 export const postSlug = (p = {}) => p.slug || sid(p.title || '')
 export const readMins = (p = {}) => Math.max(1, Math.round(((p.body || '').split(/\s+/).filter(Boolean).length) / 200))
-export const fmtDate = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) }
+export const fmtDate = (d) => { const x = new Date(d); return isNaN(x) ? '' : x.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) } // UTC keeps the server and browser output identical
+// Combines what the admin saved with the built-in defaults. Used by the site and by the build scripts.
+export const mergeContent = (d) => (d ? { t: { ...defaults.t, ...d.t }, s: { ...defaults.s, ...d.s }, projects: d.projects || defaults.projects, team: d.team || defaults.team, testimonials: d.testimonials || defaults.testimonials, posts: d.posts || defaults.posts } : defaults)
+// A copy that is safe to put inside a page: old inline (data:) images are removed, because they can be huge.
+// When anything is removed the copy is marked __slim so the admin never saves it by mistake.
+export const slimContent = (c) => {
+  let cut = false
+  const strip = (v) => { if (typeof v === 'string' && v.startsWith('data:')) { cut = true; return '' } return v }
+  const out = { ...c, projects: (c.projects || []).map((p) => ({ ...p, img: strip(p.img) })), team: (c.team || []).map((m) => ({ ...m, photo: strip(m.photo) })), posts: (c.posts || []).map((p) => ({ ...p, img: strip(p.img) })) }
+  return cut ? { ...out, __slim: true } : out
+}
+// A project or article with real case-study content (not only a one-line description) is worth indexing.
+export const isSubstantial = (p = {}) => !!(p.problem || p.solution || p.results)

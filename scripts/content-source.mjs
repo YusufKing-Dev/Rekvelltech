@@ -1,12 +1,14 @@
-// Shared by the build scripts. Reads your published projects and articles from Supabase at build time,
-// so new case studies and articles reach the sitemap and per-page tags on the next deploy.
+// Shared by the build scripts. Reads your published content from Supabase at build time, so new case studies and
+// articles reach the sitemap and the prerendered pages on the next deploy.
 // If Supabase is not reachable it falls back to the built-in defaults, so the build never fails.
 import fs from 'fs'
-import { defaults } from '../src/content.js'
+import { defaults, mergeContent } from '../src/content.js'
+import { DEFAULT_SITE, cleanSite } from '../src/site.js'
 export const env = {}
 try { fs.readFileSync('.env', 'utf8').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/); if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '') }) } catch {}
 const val = (k) => process.env[k] || env[k] || ''
-export const site = val('VITE_SITE_URL').replace(/\/$/, '')
+// The preferred domain unless VITE_SITE_URL is set to another valid https address.
+export const site = cleanSite(val('VITE_SITE_URL')) || DEFAULT_SITE
 export async function loadContent() {
   const url = val('VITE_SUPABASE_URL').replace(/\/$/, ''), key = val('VITE_SUPABASE_ANON_KEY')
   let data = null
@@ -19,5 +21,5 @@ export async function loadContent() {
       else console.warn(`content-source: Supabase answered ${r.status}, using built-in content`)
     } catch (e) { console.warn('content-source: could not reach Supabase, using built-in content') }
   }
-  return { projects: data?.projects || defaults.projects, posts: data?.posts || defaults.posts, live: !!data }
+  return { content: data ? mergeContent(data) : defaults, live: !!data }
 }

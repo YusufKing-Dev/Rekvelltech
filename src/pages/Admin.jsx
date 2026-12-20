@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useContent } from '../ContentContext'
 import { supabase } from '../supabase'
 import { postSlug } from '../content'
-import usePage from '../usePage'
 import PageHero from '../components/PageHero'
 const FK = { email: 'Email', wa: 'WhatsApp number (digits with country code)', tg: 'Telegram link', x: 'X link', tt: 'TikTok link', li: 'LinkedIn link (leave empty to hide)' }
 const BUCKET = 'site-media'
@@ -39,7 +38,6 @@ async function sendImage(file, folder, max, q, square) {
 export default function Admin() {
   const { c, setC } = useContent()
   const [sess, setSess] = useState(undefined), [tab, setTab] = useState('t'), [msg, setMsg] = useState(''), [enq, setEnq] = useState(null), [cred, setCred] = useState({ email: '', password: '' }), [busy, setBusy] = useState(false)
-  usePage('Admin', '', { noindex: true })
   useEffect(() => {
     if (!supabase) return setSess(null)
     supabase.auth.getSession().then(({ data }) => setSess(data.session))
@@ -90,6 +88,7 @@ export default function Admin() {
     setBusy(false)
   }
   const save = async () => {
+    if (c.__slim) { setMsg('Your saved content is still loading. Wait a few seconds and try again.'); return }
     const { error } = await supabase.from('site_content').upsert({ id: 1, data: c })
     if (error) console.error('Save error:', error)
     setMsg(error ? `Could not save: ${error.message}` : 'Saved.')
@@ -118,10 +117,11 @@ export default function Admin() {
         <label>Summary (shown in the list and on Google, about 150 characters)<textarea rows={2} value={p.summary || ''} onChange={(e) => upB(i, 'summary', e.target.value)} /></label>
         <label>Article text<textarea rows={14} value={p.body || ''} onChange={(e) => upB(i, 'body', e.target.value)} /></label>
         <label>Cover image (optional)<input type="file" accept="image/*" disabled={busy} onChange={(e) => pick(e, 'blog', 1200, 0.8, false, (u) => upB(i, 'img', u))} />{p.img && <img src={p.img} alt="" style={{ maxWidth: 200 }} />}</label>
+        <label>Cover image description (alt text, say what the picture shows)<input value={p.imgAlt || ''} onChange={(e) => upB(i, 'imgAlt', e.target.value)} /></label>
         <label className="chk"><input type="checkbox" checked={!!p.show} onChange={(e) => upB(i, 'show', e.target.checked)} /> Published</label>
         <button className="btn ghost sm" onClick={() => setC({ ...c, posts: posts.filter((_, j) => j !== i) })}>Remove article</button></div>)}
         <button className="btn ghost" onClick={() => setC({ ...c, posts: [{ title: 'New article', slug: '', date: new Date().toISOString().slice(0, 10), summary: '', body: '', img: '', show: false }, ...posts] })}>Add article</button>
-        <p>Writing tips: leave a blank line between paragraphs, start a heading with ## and start list items with - . Tick Published when it is ready. New articles reach the sitemap the next time the site is deployed.</p></>}
+        <p>Writing tips: leave a blank line between paragraphs, start a heading with ## and start list items with - . Link to another page with [link text](/services/seo-services). Tick Published when it is ready. New articles reach the sitemap the next time the site is deployed.</p></>}
       {tab === 'r' && <>{tests.map((q, i) => <div className="rowp" key={i}>
         {[['name', 'Client name'], ['role', 'Role'], ['biz', 'Business or organisation']].map(([k, l]) => <label key={k}>{l}<input value={q[k] || ''} onChange={(e) => upQ(i, k, e.target.value)} /></label>)}
         <label>Quote (real feedback only)<textarea rows={4} value={q.quote || ''} onChange={(e) => upQ(i, 'quote', e.target.value)} /></label>

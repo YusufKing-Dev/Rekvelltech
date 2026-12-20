@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import { FaArrowUpRightFromSquare } from 'react-icons/fa6'
 import { href, slugOf } from '../content'
 const DELAY = 5000 // milliseconds each project stays on screen
-export default function Slideshow({ items }) {
+export default function Slideshow({ items, heading = 'h3' }) {
+  const H = heading // h2 where the page has no section heading above the gallery
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
   const x0 = useRef(null)
@@ -34,7 +35,7 @@ export default function Slideshow({ items }) {
           </div>
         </div>
       </div>
-      <div className="meta"><span className="tag">{p.cat}</span><h3>{p.name}</h3><p>{p.desc}</p><small>{p.attr}</small>
+      <div className="meta"><span className="tag">{p.cat}</span><H className={heading === 'h2' ? 'h3' : undefined}>{p.name}</H><p>{p.desc}</p><small>{p.attr}</small>
         <div className="btns"><a className="btn sm" href={href(p.url)} target="_blank" rel="noopener noreferrer"><FaArrowUpRightFromSquare aria-hidden="true" /> View Project</a><Link className="btn ghost sm" to={`/work/${slugOf(p)}`}>Case study</Link><span className="count">{k + 1} / {n}</span></div></div>
     </div>
   )

@@ -1,1 +1,4 @@
-/* /index.html 200
+# Netlify only (Vercel uses vercel.json). Pages that exist as files are served as they are, and a 404.html is used for unknown addresses.
+/admin /app-shell.html 200
+/work/* /app-shell.html 200
+/blog/* /app-shell.html 200

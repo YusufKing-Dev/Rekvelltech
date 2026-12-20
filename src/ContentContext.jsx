@@ -1,15 +1,19 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { defaults } from './content'
-import { supabase } from './supabase'
+import { defaults, mergeContent } from './content'
 const Ctx = createContext(null)
 export const useContent = () => useContext(Ctx)
-export function ContentProvider({ children }) {
-  const [c, setC] = useState(defaults)
+// `initial` is the content the page was prerendered with (so the browser starts with exactly what the server drew).
+// Fresh content is then fetched from Supabase so admin edits show without a redeploy.
+export function ContentProvider({ children, initial }) {
+  const [c, setC] = useState(initial || defaults)
   useEffect(() => {
-    if (!supabase) return
-    supabase.from('site_content').select('data').eq('id', 1).maybeSingle().then(({ data }) => {
-      if (data?.data) setC({ t: { ...defaults.t, ...data.data.t }, s: { ...defaults.s, ...data.data.s }, projects: data.data.projects || defaults.projects, team: data.data.team || defaults.team, testimonials: data.data.testimonials || defaults.testimonials, posts: data.data.posts || defaults.posts })
+    let off = false
+    // Loaded on demand so the Supabase library is not part of the first page load.
+    import('./supabase').then(({ supabase }) => {
+      if (!supabase || off) return
+      supabase.from('site_content').select('data').eq('id', 1).maybeSingle().then(({ data }) => { if (!off && data?.data) setC(mergeContent(data.data)) })
     })
+    return () => { off = true }
   }, [])
   return <Ctx.Provider value={{ c, setC }}>{children}</Ctx.Provider>
 }

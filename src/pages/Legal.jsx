@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { useContent } from '../ContentContext'
-import usePage from '../usePage'
 import PageHero from '../components/PageHero'
 // Draft policy pages. Have them reviewed by a qualified adviser before relying on them,
 // and update the date below whenever you change the text.
@@ -11,7 +10,6 @@ function Shell({ title, children }) {
 }
 export function Privacy() {
   const { c } = useContent()
-  usePage('Privacy Policy', 'How Rekvell Technologies collects, uses and protects personal information.')
   const mail = <a href={`mailto:${c.s.email}`}>{c.s.email}</a>
   return (<Shell title="Privacy Policy">
     <p>Rekvell Technologies (“Rekvell”, “we”, “us”) is a technology company based in Ilorin, Kwara State, Nigeria. This policy explains what personal information we collect through this website and how we use it.</p>
@@ -47,7 +45,6 @@ export function Privacy() {
 }
 export function Terms() {
   const { c } = useContent()
-  usePage('Terms of Service', 'The terms that apply to using the Rekvell Technologies website and engaging our services.')
   const mail = <a href={`mailto:${c.s.email}`}>{c.s.email}</a>
   return (<Shell title="Terms of Service">
     <p>These terms apply to your use of the Rekvell Technologies website and to our general approach to client work. Each project is governed by its own written agreement or accepted quotation, which prevails if it differs from these terms.</p>

@@ -2,16 +2,14 @@ import { Link, useParams } from 'react-router-dom'
 import { FaArrowLeft, FaArrowUpRightFromSquare, FaCheck } from 'react-icons/fa6'
 import { useContent } from '../ContentContext'
 import { href, lines, slugOf } from '../content'
-import usePage from '../usePage'
 import PageHero from '../components/PageHero'
 import Cta from '../components/Cta'
 import NotFound from './NotFound'
-const Block = ({ title, text }) => text ? <div className="card"><h3>{title}</h3>{lines(text).map((x) => <p key={x}>{x}</p>)}</div> : null
+const Block = ({ title, text }) => text ? <div className="card"><h2 className="h3">{title}</h2>{lines(text).map((x) => <p key={x}>{x}</p>)}</div> : null
 export default function CaseStudy() {
   const { slug } = useParams()
   const { c } = useContent()
   const p = c.projects.find((x) => x.show && slugOf(x) === slug)
-  usePage(p ? `${p.name} case study` : 'Project not found', p ? (p.desc || `A project by Rekvell Technologies: ${p.name}.`) : '', { noindex: !p })
   if (!p) return <NotFound />
   const tech = (p.tech || '').split(';').map((x) => x.trim()).filter(Boolean)
   return (<>
@@ -23,11 +21,11 @@ export default function CaseStudy() {
         <Block title="The problem" text={p.problem} />
         <Block title="What we delivered" text={p.solution} />
         <Block title="Results" text={p.results} />
-        {p.img && <div className="cs-shot"><img src={p.img} alt={`${p.name} website`} loading="lazy" decoding="async" /></div>}
+        {p.img && <div className="cs-shot"><img src={p.img} alt={`Screenshot of the ${p.name} website`} loading="lazy" decoding="async" /></div>}
         {!p.problem && !p.solution && !p.results && !p.img && <div className="card"><p>The full case study for this project is coming soon.</p></div>}
       </div>
       <aside className="card">
-        <h3>Project details</h3>
+        <h2 className="h3">Project details</h2>
         <p><span className="tag">{p.cat}</span></p>
         {p.client && <p><b>Client:</b> {p.client}</p>}
         {tech.length > 0 && <><b>Built with</b><ul className="ticks">{tech.map((t) => <li key={t}><FaCheck aria-hidden="true" /> {t}</li>)}</ul></>}

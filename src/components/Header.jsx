@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { FaHouse, FaCircleInfo, FaGears, FaBoxOpen, FaBriefcase, FaNewspaper, FaEnvelope, FaChevronDown } from 'react-icons/fa6'
 import { useContent } from '../ContentContext'
-import { rows, sid, short } from '../content'
-import { SERVICE_ICONS, PRODUCT_ICONS } from '../icons'
+import { rows, sid } from '../content'
+import { SERVICE_PAGES } from '../services'
+import { SERVICE_NAV_ICONS, PRODUCT_ICONS } from '../icons'
 export default function Header() {
   const { c } = useContent()
   const [open, setOpen] = useState(false)
@@ -25,20 +26,20 @@ export default function Header() {
     if (now - last.current < 650) { clearTimeout(timer.current); last.current = 0; nav('/admin') }
     else { last.current = now; timer.current = setTimeout(() => { last.current = 0; nav('/') }, 650) }
   }
-  const G = ({ id, label, Icon, items, base, icons, fmt }) => (
+  const G = ({ id, label, Icon, items, icons }) => (
     <div className="grp">
       <button className="gh" aria-expanded={grp === id} onClick={() => setGrp(grp === id ? null : id)}>
         <span><Icon aria-hidden="true" /> {label}</span><FaChevronDown className="chev" aria-hidden="true" />
       </button>
       <div className={`gb ${grp === id ? 'open' : ''}`}><div>
-        {items.map(([t], i) => { const I = icons[i % icons.length]; return <Link key={t} to={`${base}#${sid(t)}`}><I aria-hidden="true" /> {fmt(t)}</Link> })}
+        {items.map(([t, to], i) => { const I = icons[i % icons.length]; return <Link key={to} to={to}><I aria-hidden="true" /> {t}</Link> })}
       </div></div>
     </div>
   )
   return (
     <header className="hdr">
       <div className="wrap bar">
-        <button className="logo" onClick={logo} aria-label="Rekvell Technologies home"><img src="/logo.png" alt="Rekvell Technologies" width="190" height="38" /></button>
+        <button className="logo" onClick={logo} aria-label="Rekvell Technologies home"><img src="/logo-sm.png" alt="Rekvell Technologies" width="190" height="38" /></button>
         <Link to="/contact" className="btn sm quote">Get a Quote</Link>
         <button className={`rk-toggle ${open ? 'open' : ''}`} aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span /><span /><span />
@@ -48,8 +49,8 @@ export default function Header() {
       <nav id="menu" className={`drawer ${open ? 'open' : ''}`} aria-label="Main" aria-hidden={!open}>
         <NavLink to="/" end><FaHouse aria-hidden="true" /> Home</NavLink>
         <NavLink to="/about"><FaCircleInfo aria-hidden="true" /> About Us</NavLink>
-        {G({ id: 's', label: 'Our Services', Icon: FaGears, items: rows(c.t.services_list), base: '/services', icons: SERVICE_ICONS, fmt: short })}
-        {G({ id: 'p', label: 'Our Products', Icon: FaBoxOpen, items: rows(c.t.products_list), base: '/products', icons: PRODUCT_ICONS, fmt: (t) => t })}
+        {G({ id: 's', label: 'Our Services', Icon: FaGears, items: [['All Services', '/services'], ...SERVICE_PAGES.map((s) => [s.nav, `/services/${s.slug}`])], icons: SERVICE_NAV_ICONS })}
+        {G({ id: 'p', label: 'Our Products', Icon: FaBoxOpen, items: rows(c.t.products_list).map(([t]) => [t, `/products#${sid(t)}`]), icons: PRODUCT_ICONS })}
         <NavLink to="/work"><FaBriefcase aria-hidden="true" /> Our Work</NavLink>
         <NavLink to="/blog"><FaNewspaper aria-hidden="true" /> Blog</NavLink>
         <NavLink to="/contact"><FaEnvelope aria-hidden="true" /> Contact</NavLink>

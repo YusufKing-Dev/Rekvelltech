@@ -1,9 +1,11 @@
 /* From Uiverse.io by uxRakhal - https://uiverse.io/uxRakhal/fat-donkey-92
    MIT License, Copyright (c) Nawsome, uxRakhal (Debayan mukherjee) */
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 // Shows only when the visitor first lands on the home page. Other pages never show it.
 export default function Loader() {
-  const [phase, setPhase] = useState(() => (window.location.pathname === '/' ? 'on' : 'gone'))
+  const { pathname } = useLocation() // same value on the server and in the browser, so the prerendered page matches
+  const [phase, setPhase] = useState(() => (pathname === '/' ? 'on' : 'gone'))
   useEffect(() => {
     if (phase === 'gone') return
     const a = setTimeout(() => setPhase('out'), 1800)
