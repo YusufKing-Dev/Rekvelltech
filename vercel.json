@@ -10,6 +10,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/admin", "destination": "/app-shell.html" },
     { "source": "/work/:slug", "destination": "/app-shell.html" },
     { "source": "/blog/:slug", "destination": "/app-shell.html" }

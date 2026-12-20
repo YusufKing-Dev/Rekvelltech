@@ -59,7 +59,7 @@ export default function Admin() {
   const upS = (k, val) => setC({ ...c, s: { ...c.s, [k]: val } })
   const upP = (i, k, val) => setC({ ...c, projects: projects.map((p, j) => (j === i ? { ...p, [k]: val } : p)) })
   const upM = (i, k, val) => setC({ ...c, team: team.map((m, j) => (j === i ? { ...m, [k]: val } : m)) })
-  const upB = (i, k, val) => setC({ ...c, posts: posts.map((p, j) => (j === i ? { ...p, [k]: val } : p)) })
+  const upB = (i, k, val) => setC({ ...c, posts: posts.map((p, j) => (j === i ? { ...p, [k]: val, updated: new Date().toISOString().slice(0, 10) } : p)) })
   const upQ = (i, k, val) => setC({ ...c, testimonials: tests.map((q, j) => (j === i ? { ...q, [k]: val } : q)) })
   const pick = async (e, folder, max, q, square, apply) => {
     const f = e.target.files[0]; if (!f) return

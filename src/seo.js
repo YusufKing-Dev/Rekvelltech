@@ -143,3 +143,14 @@ export function headHtml(path, c, site) {
   if (g.length) tags.push(`<script type="application/ld+json" id="ld-json">${JSON.stringify(g).replace(/</g, '\\u003c')}</script>`)
   return tags.join('\n')
 }
+
+// sitemap.xml text for a list of routes (used by the live /api/sitemap endpoint). Only valid dates are written as lastmod.
+const xmlEsc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+const okDate = (d) => (/^\d{4}-\d{2}-\d{2}/.test(String(d || '')) && !isNaN(new Date(d)) ? String(d).slice(0, 10) : '')
+export function sitemapXml(routes, site) {
+  const rows = routes.map((r) => {
+    const lm = okDate(r.lastmod)
+    return `  <url><loc>${xmlEsc(site + (r.path === '/' ? '/' : encodeURI(r.path)))}</loc>${lm ? `<lastmod>${lm}</lastmod>` : ''}</url>`
+  })
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join('\n')}\n</urlset>\n`
+}
