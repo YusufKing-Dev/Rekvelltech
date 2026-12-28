@@ -13,11 +13,10 @@ const WI = [FaBullseye, FaWrench, FaCode, FaChartLine, FaHandshake], PI = [FaCom
 export default function Home() {
   const { c } = useContent()
   return (<>
-    <section className="hero dk"><div className="wrap g2">
+    <section className="hero dk"><div className="wrap g2 hero-grid">
       <div><h1>{c.t.hero_h}</h1><p className="lead">{c.t.hero_p}</p>
         <div className="btns"><Link className="btn" to="/contact">Let’s Build Something</Link><Link className="btn ghost" to="/services">Explore Our Services</Link></div></div>
-      <div className="mock" aria-hidden="true"><i /><i /><i /><div className="row"><div className="bx b" style={{ flex: 2 }} /><div className="bx" /></div><div className="row"><div className="bx" /><div className="bx" /><div className="bx b" /></div>
-        <svg viewBox="0 0 300 90" width="100%" style={{ marginTop: 12 }}><polyline points="0,80 50,60 100,66 150,36 200,42 250,16 300,8" fill="none" stroke="#5C93FF" strokeWidth="4" /></svg></div>
+      <img className="hero-img" src="/hero-devices.webp" width="1400" height="852" alt="Rekvell Technologies website shown on a laptop and a phone" fetchpriority="high" />
     </div></section>
     <section className="sec"><div className="wrap"><Reveal><h2>{c.t.intro_h}</h2>{lines(c.t.intro_p).map((x) => <p key={x}>{x}</p>)}</Reveal>
       <Reveal><h2 className="sub">{c.t.about_seo_h}</h2>{lines(c.t.about_seo_p).map((x) => <p key={x}>{x}</p>)}</Reveal>
