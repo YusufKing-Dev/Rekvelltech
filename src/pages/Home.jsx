@@ -18,8 +18,8 @@ export default function Home() {
         <div className="btns"><Link className="btn" to="/contact">Let’s Build Something</Link><Link className="btn ghost" to="/services">Explore Our Services</Link></div></div>
       <img className="hero-img" src="/hero-devices.webp" width="1400" height="852" alt="Rekvell Technologies website shown on a laptop and a phone" fetchpriority="high" />
     </div></section>
-    <section className="sec"><div className="wrap"><Reveal className="split"><h2>{c.t.intro_h}</h2><div>{lines(c.t.intro_p).map((x) => <p key={x}>{x}</p>)}</div></Reveal>
-      <Reveal className="split"><h2 className="sub">{c.t.about_seo_h}</h2><div>{lines(c.t.about_seo_p).map((x) => <p key={x}>{x}</p>)}</div></Reveal>
+    <section className="sec"><div className="wrap"><Reveal><h2>{c.t.intro_h}</h2>{lines(c.t.intro_p).map((x) => <p key={x}>{x}</p>)}</Reveal>
+      <Reveal><h2 className="sub">{c.t.about_seo_h}</h2>{lines(c.t.about_seo_p).map((x) => <p key={x}>{x}</p>)}</Reveal>
       <Reveal><h3>{c.t.serve_h}</h3></Reveal><div className="grid">
         {rows(c.t.serve_list).map(([t, d], i) => <Reveal key={t} className="card" delay={i * 70}><h4>{t}</h4><p>{d}</p></Reveal>)}</div>
       <Reveal><p style={{ marginTop: 24 }}><Link className="btn" to="/about">More About Rekvell</Link></p></Reveal></div></section>
