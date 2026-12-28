@@ -102,5 +102,3 @@ html,body{overflow-x:clip;max-width:100%}
 .g2 .card h3{margin-top:18px}.g2 .card h2{font-size:1.4rem}
 details p{margin:12px 0 0}
 h2.h3{font-size:1.05rem}
-.hero-img{display:block;width:100%;height:auto}
-@media(min-width:861px){.g2.hero-grid{grid-template-columns:.85fr 1.15fr;gap:32px}}

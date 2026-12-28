@@ -40,6 +40,20 @@ export default function Header() {
     <header className="hdr">
       <div className="wrap bar">
         <button className="logo" onClick={logo} aria-label="Rekvell Technologies home"><img src="/logo-sm.png" alt="Rekvell Technologies" width="190" height="38" /></button>
+        <nav className="dnav" aria-label="Primary">
+          <NavLink to="/" end>Home</NavLink>
+          <div className="dd">
+            <NavLink to="/services">Services <FaChevronDown aria-hidden="true" /></NavLink>
+            <div className="dd-menu">
+              {SERVICE_PAGES.map((s) => <Link key={s.slug} to={`/services/${s.slug}`} onClick={(e) => e.currentTarget.blur()}>{s.nav}</Link>)}
+            </div>
+          </div>
+          <NavLink to="/products">Products</NavLink>
+          <NavLink to="/about">About</NavLink>
+          <NavLink to="/work">Work</NavLink>
+          <NavLink to="/blog">Blog</NavLink>
+          <NavLink to="/contact">Contact</NavLink>
+        </nav>
         <Link to="/contact" className="btn sm quote">Get a Quote</Link>
         <button className={`rk-toggle ${open ? 'open' : ''}`} aria-label="Menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           <span /><span /><span />
